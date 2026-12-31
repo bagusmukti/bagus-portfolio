@@ -145,6 +145,18 @@ export type Entry = {
   description?: string
 }
 
+export const experience = [{
+  organization: 'PT Zahir Internasional',
+  role: 'Software Engineer Intern',
+  period: 'Dec 2026 – May 2027',
+  duration: '5 months',
+}]
+export const workRoles = [{
+  organization: 'KerjaFast',
+  period: 'Dec 2026 – Current',
+  role: 'Social Media Specialist',
+  description: 'I turn software features into practical tips and short product demos for social media. I use audience feedback and engagement data to plan what to share next.',
+}]
 export const education: Entry[] = [{
   period: '2024 – Current',
   organization: 'Electronic Engineering Polytechnic Institute of Surabaya',

@@ -1,7 +1,7 @@
 ﻿import { useEffect, useState } from 'react'
-import { FiArrowDown, FiArrowUp, FiArrowUpRight, FiDownload, FiGithub, FiLinkedin, FiMapPin, FiMoon, FiSun, FiHome, FiFolder, FiUser, FiMail } from 'react-icons/fi'
+import { FiArrowDown, FiArrowUp, FiArrowUpRight, FiDownload, FiGithub, FiLinkedin, FiMapPin, FiMoon, FiSun, FiHome, FiFolder, FiUser, FiBriefcase, FiMail } from 'react-icons/fi'
 import { PiGraduationCapBold, PiTrophyBold, PiUsersThreeBold } from 'react-icons/pi'
-import { personal, projects, skills, community, education, achievements, resumeUrl } from './data'
+import { personal, projects, skills, experience, workRoles, community, education, achievements, resumeUrl } from './data'
 import { Work, Project } from './sections/Projects'
 import { World } from './components/World'
 import { useTheme } from './hooks/useTheme'
@@ -17,7 +17,7 @@ const aboutTabs = [
   { name: 'Achievements', entries: achievements },
 ].filter(tab => !tab.entries || tab.entries.length || import.meta.env.DEV)
 const links = [
-  {name:'Home', Icon:FiHome}, {name:'Work', Icon:FiFolder}, {name:'About', Icon:FiUser},
+  {name:'Home', Icon:FiHome}, {name:'Work', Icon:FiFolder}, {name:'About', Icon:FiUser}, {name:'Experience', Icon:FiBriefcase},
   {name:'Contact', Icon:FiMail}
 ]
 const mail = 'mailto:' + personal.email
@@ -53,6 +53,42 @@ function Hero({night}:{night:boolean}) {
         <a className="pill" href="#work">Explore work <FiArrowDown/></a>
         <a className="social" href={personal.github} aria-label="GitHub"><FiGithub/></a>
         <a className="social" href={personal.linkedin} aria-label="LinkedIn"><FiLinkedin/></a>
+      </div>
+    </div>
+  </section>
+}
+
+function Experience() {
+  return <section id="experience" className="wrap section" aria-labelledby="experience-title">
+    <h2 id="experience-title">Experience</h2>
+    <div className="journey">
+      <div>
+        <h3><FiBriefcase/> Work & internships</h3>
+        {experience.map(entry =>
+          <article className="placement" key={entry.organization + entry.period}>
+            <small>{entry.period} · {entry.duration}</small>
+            <h4>{entry.organization}</h4>
+            <strong>{entry.role}</strong>
+          </article>
+        )}
+        {workRoles.map(entry =>
+          <article className="placement" key={entry.organization}>
+            <small>{entry.period}</small>
+            <h4>{entry.organization}</h4>
+            <strong>{entry.role}</strong>
+            <p>{entry.description}</p>
+          </article>
+        )}
+      </div>
+      <div>
+        <h3><FiFolder/> Project roles</h3>
+        {projects.map(({id, title, year, contribution}) => contribution &&
+          <article className="milestone" key={id}>
+            <small>{contribution.current ? 'Current / ' : year && year + ' / '}<a href={'#/work/' + id}>{title} <FiArrowUpRight/></a></small>
+            <h4>{contribution.role}</h4>
+            <p>{contribution.description}</p>
+          </article>
+        )}
       </div>
     </div>
   </section>
@@ -145,7 +181,7 @@ export default function App() {
     <Dock page={page}/>
     <main key={page}>
       {project ? <Project project={project}/> : page ? <Work archive/> : <>
-        <Hero night={theme==='dark'}/><Work/><About/>
+        <Hero night={theme==='dark'}/><Work/><About/><Experience/>
       </>}
     </main>
     <Footer/>
