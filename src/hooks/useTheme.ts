@@ -1,21 +1,67 @@
-import { useState, useEffect } from 'react'
+﻿import { useLayoutEffect, useState } from 'react'
 
-type Theme = 'light' | 'dark'
+const minute = 60_000
+const hour = 60 * minute
+const storageKey = 'portfolio-theme-period'
+const clock = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'Asia/Jakarta', hour: 'numeric', minute: '2-digit', hour12: true,
+})
 
-const STORAGE_KEY = 'portfolio-theme'
+// Each 12-hour period starts at 6 AM or 6 PM in Surabaya (UTC+7).
+function periodAt(now: number) {
+  return Math.floor((now + 7 * hour - 6 * hour) / (12 * hour))
+}
+
+function savedPeriod() {
+  try {
+    return localStorage.getItem(storageKey)
+  } catch {
+    return null
+  }
+}
 
 export function useTheme() {
-  const [theme, setTheme] = useState<Theme>(() => {
-    const saved = localStorage.getItem(STORAGE_KEY)
-    return saved === 'dark' ? 'dark' : 'light'
-  })
+  const [now, setNow] = useState(Date.now)
+  const [override, setOverride] = useState(savedPeriod)
+  const period = periodAt(now)
+  const daytime = period % 2 === 0
+  const theme = daytime !== (override === String(period)) ? 'light' : 'dark'
 
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme)
-    localStorage.setItem(STORAGE_KEY, theme)
+  useLayoutEffect(() => {
+    let timer: number
+    function refresh() {
+      window.clearTimeout(timer)
+      const timestamp = Date.now()
+      setNow(timestamp)
+      timer = window.setTimeout(refresh, minute - timestamp % minute)
+    }
+    refresh()
+    document.addEventListener('visibilitychange', refresh)
+    window.addEventListener('pageshow', refresh)
+    return () => {
+      window.clearTimeout(timer)
+      document.removeEventListener('visibilitychange', refresh)
+      window.removeEventListener('pageshow', refresh)
+    }
+  }, [])
+
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = theme
   }, [theme])
 
-  const toggle = () => setTheme(t => t === 'light' ? 'dark' : 'light')
+  function toggle() {
+    const timestamp = Date.now()
+    const current = String(periodAt(timestamp))
+    const next = override === current ? null : current
+    setNow(timestamp)
+    setOverride(next)
+    try {
+      if (next === null) localStorage.removeItem(storageKey)
+      else localStorage.setItem(storageKey, next)
+    } catch {
+      // The manual choice still works when browser storage is disabled.
+    }
+  }
 
-  return { theme, toggle }
+  return { theme, toggle, time: clock.format(now) }
 }
