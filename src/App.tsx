@@ -161,6 +161,19 @@ export default function App() {
   const {theme,toggle,time}=useTheme()
   const [hash, setHash] = useState(location.hash)
   const page = hash.startsWith('#/') ? hash : ''
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return
+    const observer = new IntersectionObserver(items => {
+      for (const item of items) {
+        if (!item.isIntersecting) continue
+        item.target.classList.add('arrived')
+        observer.unobserve(item.target)
+      }
+    }, { rootMargin: '0px 0px -5% 0px' })
+    document.querySelectorAll('.section h2, .showcase, .placement, .milestone, .profile, .bio, .row, .story, footer h2')
+      .forEach(element => observer.observe(element))
+    return () => observer.disconnect()
+  }, [page])
   const project = projects.find(item => page === '#/work/' + item.id)
   useEffect(() => {
     const change = () => setHash(location.hash)
