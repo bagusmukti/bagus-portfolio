@@ -138,4 +138,40 @@ export const projects = [
     images: [msme],
   },
 ]
+export type Entry = {
+  period: string
+  organization: string
+  role?: string
+  description?: string
+}
+
+export const education: Entry[] = [{
+  period: '2024 – Current',
+  organization: 'Electronic Engineering Polytechnic Institute of Surabaya',
+  role: 'Degree in Informatics Engineering',
+  description: '6th semester · GPA 3.77',
+}]
+export const achievements: Entry[] = [{
+  period: '2026',
+  organization: 'STACK GDGoC ITB Hackathon',
+  role: 'Semifinalist',
+  description: 'JembatanKata',
+}, {
+  period: '2026',
+  organization: 'PENS Hackathon',
+  role: 'Finalist',
+  description: 'SKEM AI CO-Pilot',
+}]
+export const community: Entry[] = [{
+  period: 'February 2026 – December 2026',
+  organization: 'EEPIS Badminton Team',
+  role: 'Vice Leader',
+  description: 'Assisting the Team Leader in strategic planning, decision making, and overall management of the organization.',
+}, {
+  period: 'March 2025 – December 2025',
+  organization: 'EEPIS Badminton Team',
+  role: 'Young Staff of Human Resource Development',
+  description: 'Organized 7+ badminton events, coordinated with 10+ external participants, represented the organization in university forums, and developed a full-stack booking platform to streamline club operations.',
+}]
+export const resumeUrl: string = ''
 export const featuredIds = ['yukngaji', 'budgex', 'court-call']

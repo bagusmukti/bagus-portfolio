@@ -1,6 +1,7 @@
 ﻿import { useEffect, useState } from 'react'
-import { FiArrowDown, FiArrowUp, FiArrowUpRight, FiGithub, FiLinkedin, FiMapPin, FiMoon, FiSun, FiHome, FiFolder, FiMail } from 'react-icons/fi'
-import { personal, projects } from './data'
+import { FiArrowDown, FiArrowUp, FiArrowUpRight, FiDownload, FiGithub, FiLinkedin, FiMapPin, FiMoon, FiSun, FiHome, FiFolder, FiUser, FiMail } from 'react-icons/fi'
+import { PiGraduationCapBold, PiTrophyBold, PiUsersThreeBold } from 'react-icons/pi'
+import { personal, projects, skills, community, education, achievements, resumeUrl } from './data'
 import { Work, Project } from './sections/Projects'
 import { World } from './components/World'
 import { useTheme } from './hooks/useTheme'
@@ -9,8 +10,14 @@ import '@fontsource-variable/space-grotesk'
 import '@fontsource/ibm-plex-mono/latin-400.css'
 import './App.css'
 
+const aboutTabs = [
+  { name: 'Overview', entries: null },
+  { name: 'Education', entries: education },
+  { name: 'Community', entries: community },
+  { name: 'Achievements', entries: achievements },
+].filter(tab => !tab.entries || tab.entries.length || import.meta.env.DEV)
 const links = [
-  {name:'Home', Icon:FiHome}, {name:'Work', Icon:FiFolder},
+  {name:'Home', Icon:FiHome}, {name:'Work', Icon:FiFolder}, {name:'About', Icon:FiUser},
   {name:'Contact', Icon:FiMail}
 ]
 const mail = 'mailto:' + personal.email
@@ -46,6 +53,56 @@ function Hero({night}:{night:boolean}) {
         <a className="pill" href="#work">Explore work <FiArrowDown/></a>
         <a className="social" href={personal.github} aria-label="GitHub"><FiGithub/></a>
         <a className="social" href={personal.linkedin} aria-label="LinkedIn"><FiLinkedin/></a>
+      </div>
+    </div>
+  </section>
+}
+
+function About() {
+  const [selected,select]=useState(0)
+  const current=aboutTabs[selected]
+  const Badge=current.name==='Education' ? PiGraduationCapBold
+    : current.name==='Achievements' ? PiTrophyBold : PiUsersThreeBold
+  function onKey(event: React.KeyboardEvent<HTMLButtonElement>) {
+    const last=aboutTabs.length-1
+    const target: Record<string,number>={
+      ArrowRight: selected===last ? 0 : selected+1,
+      ArrowLeft: selected===0 ? last : selected-1,
+      Home: 0, End: last,
+    }
+    const next=target[event.key]
+    if(next===undefined)return
+    event.preventDefault()
+    select(next)
+    document.getElementById('tab-'+next)?.focus()
+  }
+  return <section id="about" className="wrap section split">
+    <div><h2>About me</h2><img className="profile" loading="lazy" src={personal.photo} alt={personal.name}/>
+      {resumeUrl && <div className="actions resume">
+        <a className="pill" href={resumeUrl} target="_blank" rel="noreferrer">View Resume <FiArrowUpRight/></a>
+        <a href={resumeUrl} download>Download CV <FiDownload/></a>
+      </div>}
+    </div>
+    <div className="bio">
+      <div role="tablist" aria-label="About me" className="profile-tabs">
+        {aboutTabs.map(({name},i)=><button key={name} id={'tab-'+i} role="tab"
+          aria-selected={selected===i} tabIndex={selected===i?0:-1} aria-controls="personal-panel"
+          onClick={()=>select(i)} onKeyDown={onKey}>{name}</button>)}
+      </div>
+      <div key={current.name} role="tabpanel" tabIndex={0} id="personal-panel" aria-labelledby={'tab-'+selected}>
+        {!current.entries ? <>
+          <p className="intro">{personal.bio}</p>
+          {skills.map(skill => <div className="skill" key={skill.cat}><strong>{skill.cat}</strong><span>{skill.tags.join('  ·  ')}</span></div>)}
+        </> : current.entries.length ? current.entries.map(entry=>
+          <article className="entry" key={entry.period+entry.organization}>
+            <span className="badge"><Badge aria-hidden="true"/></span>
+            <div>
+              <small>{entry.period}</small>
+              <h3>{entry.role || entry.organization}</h3>
+              {entry.role && <strong>{entry.organization}</strong>}
+              {entry.description && <p>{entry.description}</p>}
+            </div>
+          </article>) : <p className="pending">{current.name} details coming soon.</p>}
       </div>
     </div>
   </section>
@@ -88,7 +145,7 @@ export default function App() {
     <Dock page={page}/>
     <main key={page}>
       {project ? <Project project={project}/> : page ? <Work archive/> : <>
-        <Hero night={theme==='dark'}/><Work/>
+        <Hero night={theme==='dark'}/><Work/><About/>
       </>}
     </main>
     <Footer/>

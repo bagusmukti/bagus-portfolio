@@ -166,3 +166,15 @@ footer h2{margin:16px 0 23px}
   .hero h1{font-size:clamp(62px,min(7vw,11vh),92px)}
 }
 [data-theme=dark] .social{border-color:#ad8395}
+
+.bio .entry{display:flex;align-items:flex-start;gap:20px;padding:24px 0}
+.bio .entry h3{margin:6px 0 8px;line-height:1.12}
+.bio .entry p{margin-top:10px}
+.badge{display:grid;place-items:center;flex:none;width:50px;height:50px;font-size:27px;
+  background:var(--button);color:#301c28;border:2px solid;border-radius:8px;box-shadow:3px 3px #301c28}
+.entry:nth-child(even) .badge{background:#a9d3bc}
+@media(max-width:600px){
+  .bio .entry{gap:14px}
+  .badge{width:38px;height:38px;font-size:21px}
+  .bio .entry h3{font-size:24px}
+}
