@@ -1,120 +1,16 @@
-# Portfolio — Full-Stack Developer
+﻿# Bagus Mukti Purnomo
 
-A polished personal portfolio built with **React 18 + TypeScript + Vite**, styled with pure CSS Modules. No UI libraries, no animation libraries — everything hand-crafted.
+Personal portfolio built with React, TypeScript and Vite. The pixel landscape in src/components/World.tsx is drawn on a canvas and follows the day/night switch. Fonts are bundled locally.
 
-**Design language:** Lavender Mist — soft indigo/peach palette, Fraunces serif headings, DM Sans body, full dark-mode support.
+## Development
 
----
+Run `npm ci` and `npm run dev`. Run `npm run lint` and `npm run build` before publishing. Vite writes the static site to `dist/`.
 
-## Getting started
+## Content
 
-```bash
-npm install
-npm run dev        # http://localhost:5173
-npm run build      # production build → /dist
-npm run preview    # preview the production build
-```
+Edit `src/data.ts`.
 
----
-
-## Personalizing the content
-
-All portfolio content lives in one file: **`src/data.ts`**
-
-Open it and edit the exported objects:
-
-| Object | What to change |
-|---|---|
-| `personal` | Name, role, location, email, WhatsApp, social links, bio, chips, stats |
-| `skills` | Skill categories, tags, and level labels |
-| `projects` | Project cards — title, stack, description, year, links |
-| `experience` | Work history — period, company, role, description, stack |
-
----
-
-## Adding your photo
-
-1. Drop your photo into `/public/` — e.g. `public/photo.jpg`
-2. In `src/data.ts`, set:
-
-```ts
-personal = {
-  // ...
-  photo: '/photo.jpg',
-}
-```
-
-The avatar in the About section will display it automatically.
-
----
-
-## Adding project screenshots
-
-1. Drop screenshots into `public/projects/` — e.g. `public/projects/ecommerce.png`
-2. In `src/data.ts`, set the `image` field on the relevant project:
-
-```ts
-{ num: '01', title: 'E-Commerce Platform', ..., image: '/projects/ecommerce.png' }
-```
-
----
-
-## Deploying
-
-### Vercel (recommended)
-
-```bash
-npm i -g vercel
-vercel
-```
-
-Or connect your GitHub repo at vercel.com — it will detect Vite automatically.
-
-### Netlify
-
-```bash
-npm run build
-# drag-and-drop the /dist folder at app.netlify.com/drop
-```
-
-Or connect your repo and set:
-- **Build command:** `npm run build`
-- **Publish directory:** `dist`
-
----
-
-## Project structure
-
-```
-src/
-  components/
-    Navbar.tsx          sticky nav with curtain navigation
-    Particles.tsx       canvas particle system (Hero bg)
-    MagneticTag.tsx     magnetic hover skill tags
-  sections/
-    Hero.tsx            landing with typing animation + blobs
-    About.tsx           sidebar + bio + chips
-    Skills.tsx          skill rows with magnetic tags
-    Projects.tsx        2-col project card grid
-    Experience.tsx      timeline work history
-    Contact.tsx         contact info + message form
-    Footer.tsx          minimal footer
-  hooks/
-    useReveal.ts        IntersectionObserver scroll reveal
-    useTyping.ts        cycling typewriter effect
-    useCursor.ts        custom cursor with trail
-    useCurtain.ts       full-screen indigo slide transition
-  styles/
-    globals.css         CSS variables (light + dark), reset, reveal classes
-  data.ts               single source of truth for all content
-  App.tsx               root — mounts hooks + composes sections
-  main.tsx              React entry point
-public/
-  projects/             place project screenshots here
-```
-
----
-
-## Customising the design
-
-All color and typography tokens are CSS variables in `src/styles/globals.css` under `:root` (light) and `@media (prefers-color-scheme: dark)`. Change them there to retheme the entire site instantly.
+- Each internship in `experience` has an organization, period and duration. About me uses `education`, `community` and `achievements`. Empty tabs appear in development only. Add a project contribution with a role and description to include it in Experience.
+- Put the approved PDF in `public/` and set `resumeUrl` to its public path, such as `/resume.pdf`. Leave it empty to hide both CV links.
+- Add projects with unique URL-safe IDs and screenshots imported from `src/assets/`. The home page shows up to three projects matching `featuredIds` in project list order.
+- The full archive is at `#/work` and each project is at `#/work/<id>`. Hash links work on static hosts without redirect rules.
